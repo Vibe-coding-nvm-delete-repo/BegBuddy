@@ -155,6 +155,15 @@ ns.ZONE_GROUPS = {
     "Swamp of Sorrows", "The Hinterlands", "Tirisfal Glades", "Western Plaguelands",
     "Westfall", "Wetlands",
   } },
+  { id = "dungeons", label = "Dungeons", color = "4dd0e1", zones = {
+    "Alcaz Prison", "Blackfathom Deeps", "Blackmaw Hold", "Blackrock Depths",
+    "Blackrock Spire", "City of Dalaran", "Dire Maul", "Excavation Site: Wetlands",
+    "Gnomeregan", "Hall of Thanes", "Krol'dok Stronghold", "Maraudon",
+    "Ragefire Chasm", "Razorfen Downs", "Razorfen Kraul", "Ruins of Lordaeron",
+    "Scarlet Monastery", "Scholomance", "Shadowfang Keep", "Shaper's Terrace",
+    "Stratholme", "The Deadmines", "The Drowned City", "The Stockade",
+    "The Temple of Atal'Hakkar", "Uldaman", "Wailing Caverns", "Zul'Farrak",
+  } },
   { id = "pvp", label = "Battlegrounds", color = "ff6060", zones = {
     "Warsong Gulch", "Arathi Basin", "Alterac Valley",
   } },

@@ -214,6 +214,49 @@ for _, z in ipairs(NS.SelectedZones()) do if z == "Durotar" then n = n + 1 end e
 check("a zone listed twice is still scanned once", n == 1 and #NS.SelectedZones() == 1)
 check("a starting zone counts as built in", NS.IsBuiltInZone("Mulgore"))
 
+-- Dungeons (all 28 WoW: Forever dungeon /who zone names, including Dire Maul)
+Reset()
+local dungeons
+for _, g in ipairs(NS.ZoneGroups()) do if g.id == "dungeons" then dungeons = g end end
+check("the zone picker has a Dungeons group", dungeons ~= nil and dungeons.label == "Dungeons")
+local expectedDungeons = {
+  "Alcaz Prison", "Blackfathom Deeps", "Blackmaw Hold", "Blackrock Depths",
+  "Blackrock Spire", "City of Dalaran", "Dire Maul", "Excavation Site: Wetlands",
+  "Gnomeregan", "Hall of Thanes", "Krol'dok Stronghold", "Maraudon",
+  "Ragefire Chasm", "Razorfen Downs", "Razorfen Kraul", "Ruins of Lordaeron",
+  "Scarlet Monastery", "Scholomance", "Shadowfang Keep", "Shaper's Terrace",
+  "Stratholme", "The Deadmines", "The Drowned City", "The Stockade",
+  "The Temple of Atal'Hakkar", "Uldaman", "Wailing Caverns", "Zul'Farrak",
+}
+local dSeen, dUnique = {}, 0
+if dungeons then
+  for _, z in ipairs(dungeons.zones) do
+    if not dSeen[z] then dUnique = dUnique + 1 end
+    dSeen[z] = true
+  end
+end
+local allPresent = dungeons ~= nil and #dungeons.zones == #expectedDungeons and dUnique == #expectedDungeons
+if allPresent then
+  for _, name in ipairs(expectedDungeons) do
+    if not dSeen[name] then allPresent = false break end
+  end
+end
+check("Dungeons holds all 28 unique WoW: Forever dungeons including Dire Maul", allPresent)
+check("Dire Maul counts as a built-in zone", NS.IsBuiltInZone("Dire Maul"))
+NS.AddCity("Dire Maul", nil)
+local customGroup
+for _, g in ipairs(NS.ZoneGroups()) do if g.id == "custom" then customGroup = g end end
+local dmInCustom = false
+if customGroup then
+  for _, z in ipairs(customGroup.zones) do if z == "Dire Maul" then dmInCustom = true end end
+end
+check("a built-in dungeon in BegDB.cities is not duplicated into Added by you", not dmInCustom)
+BegDB.zoneSel = {}
+NS.SetZoneSelected("Dire Maul", true)
+check("selecting Dire Maul puts it in SelectedZones", #NS.SelectedZones() == 1 and NS.SelectedZones()[1] == "Dire Maul")
+check("SliceQuery formats Dire Maul with level and class",
+  NS.SliceQuery("Dire Maul", { 60, 60 }, "Hunter") == 'z-"Dire Maul" 60-60 c-"Hunter"')
+
 -- Mail
 client()
 Reset()
